@@ -24,6 +24,14 @@ def stop_audio():
     mixer.music.unload()
     print("stop") # Should've delete it but for output purposes, I left it in. It will not implode on itself if you delete it.
 
+def resume_audio():
+    mixer.music.unpause()
+    print("Resumed")
+
+def pause_audio():
+    mixer.music.pause()
+    print("Paused")
+
 def lower_volume():
     mixer.music.set_volume(volume - 0.1)
 
