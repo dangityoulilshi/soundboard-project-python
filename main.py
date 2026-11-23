@@ -4,7 +4,9 @@ import gui
 gui
 mixer.init()    # Uses Voicemeeter input as default, you can adjust it to your own virtual audio device.
 
-volume = 0.5
+# --- Base Functions --- #
+
+# Audio load and play
 
 def audio_play(filename):
     if mixer.music.get_busy():
@@ -14,21 +16,25 @@ def audio_play(filename):
     mixer.music.play() # guess what it does. 
     print(f"Playing {filename}") # Alright so I can't guarantee that it will NOT implode on itself but if you do not touch folder paths, it should be fine.
 
+# Completely stoppin audio
+
 def stop_audio():
     mixer.music.stop()
     mixer.music.unload()
     print("stop") # Should've delete it but for output purposes, I left it in. It will not implode on itself if you delete it.
 
+# Resuming paused audio
+
 def resume_audio():
     mixer.music.unpause()
     print("Resumed")
+
+# Pausing audio
 
 def pause_audio():
     mixer.music.pause()
     print("Paused")
 
-def lower_volume():
-    mixer.music.set_volume(volume - 0.1)
-
-def turnup_volume():
-    mixer.music.set_volume(volume + 0.1)
+def volume_changer(raw_value: int) -> None:
+    volume = raw_value / 100.0
+    mixer.music.set_volume(volume)

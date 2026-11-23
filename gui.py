@@ -3,8 +3,9 @@ from pygame import mixer, _sdl2 as devicer
 import sys
 import main
 from main import audio_play
-from PySide6.QtWidgets import QApplication, QGridLayout, QLabel, QVBoxLayout, QListWidget, QPushButton, QWidget, QTabWidget, QHBoxLayout, QMainWindow
+from PySide6.QtWidgets import QApplication, QGridLayout, QLabel, QVBoxLayout, QListWidget, QPushButton, QWidget, QTabWidget, QHBoxLayout, QMainWindow, QSlider
 import pygame._sdl2.audio as sdl2_audio
+from PySide6.QtCore import Qt
 
 fd = r"C:\Users\densh\Documents\Python\sounds"
 
@@ -23,26 +24,48 @@ tabs = QTabWidget()
 tabs.setWindowTitle("SoundBoard")
 page1 = QWidget()
 mainlayout = QHBoxLayout(page1)
-setbuttonlayout = QHBoxLayout()
+setbuttonlayout = QGridLayout()
+setbuttonlayout2 = QHBoxLayout()
 buttonlayout = QVBoxLayout()
 buttonlayout.addWidget(QLabel("SoundBoard"))
+volume_label = QLabel("Volume: 50%")
 mmasbtn = QPushButton("Make Me A Sandwich") # This is a button that will play the "Make Me A Sandwich" audio file. Please do not touch it, it will implode on itself if you do.
 for file in os.listdir(fd):
     if file.endswith(".mp3") or file.endswith(".wav") or file.endswith(".ogg"): # as far as now, it only supports mp3, wav, and ogg files. If you want to add more formats, please let me know or DARE to do it yourself. I will not stop you, but I will not help you either.
         btn = QPushButton(file)
         buttonlayout.addWidget(btn)
         btn.clicked.connect(lambda checked=False, f=file: on_click(f))
+
 stop_btn = QPushButton("Stop Audio")
 stop_btn.clicked.connect(main.stop_audio)
+
 pause_btn = QPushButton("Pause Audio")
 pause_btn.clicked.connect(main.pause_audio)
+
 play_btn = QPushButton("Play Audio")
 play_btn.clicked.connect(main.resume_audio)
+
+slider = QSlider(Qt.Orientation.Vertical)
+slider.setRange(0, 100)
+slider.setValue(50)
+
+def on_volume_changed(value: int) -> None:
+    volume_label.setText(f"Volume: {value}%")
+slider.valueChanged.connect(on_volume_changed)
+slider.valueChanged.connect(main.volume_changer)
+setbuttonlayout2.addWidget(volume_label)
+setbuttonlayout2.addWidget(slider)
+
+
+
 setbuttonlayout.addWidget(stop_btn)
 setbuttonlayout.addWidget(play_btn)
 setbuttonlayout.addWidget(pause_btn)
+
 mainlayout.addLayout(buttonlayout)
 mainlayout.addLayout(setbuttonlayout)
+mainlayout.addLayout(setbuttonlayout2)
+
 tabs.addTab(page1, "General")
 # Конец General
 
