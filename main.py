@@ -5,9 +5,8 @@ import time
 import sys
 import configparser
 import gui
-deviciestname = 'Динамики (High Definition Audio Device)'
 gui
-mixer.init(devicename = deviciestname)    # Uses Voicemeeter input as default, you can adjust it to your own virtual audio device.
+mixer.init()    # Uses Voicemeeter input as default, you can adjust it to your own virtual audio device.
 
 volume = 0.5
 
