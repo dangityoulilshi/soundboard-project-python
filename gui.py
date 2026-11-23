@@ -1,0 +1,66 @@
+import os
+from pygame import mixer, _sdl2 as devicer
+import time
+import sys
+import main
+from main import audio_play
+from PySide6.QtWidgets import QApplication, QGridLayout, QLabel, QVBoxLayout, QListWidget, QPushButton, QWidget, QTabWidget, QHBoxLayout, QMainWindow
+import pygame._sdl2.audio as sdl2_audio
+import configparser
+
+fd = r"C:\Users\densh\Documents\Python\sounds"
+
+
+def on_click(filename): # Guess what. Chicken butt. It will play the audio file when you click the button. Please do not touch it, it will implode on itself if you do.
+    file_path = os.path.join(fd, filename)
+    audio_play(file_path)
+def on_change(device_name):
+    print("I did something")
+    mixer.quit()
+    mixer.init(devicename = device_name)
+    print(device_name)
+# Начало General
+app = QApplication(sys.argv) # Basic Qt Design application, feel free to redact it if you're not afraid or you know how to work with Qt. DO NOT TRY TKINTER, REAL LIFE ADVICE.
+tabs = QTabWidget()
+tabs.setWindowTitle("SoundBoard")
+page1 = QWidget()
+mainlayout = QHBoxLayout(page1)
+setbuttonlayout = QHBoxLayout()
+buttonlayout = QVBoxLayout()
+buttonlayout.addWidget(QLabel("SoundBoard"))
+mmasbtn = QPushButton("Make Me A Sandwich") # This is a button that will play the "Make Me A Sandwich" audio file. Please do not touch it, it will implode on itself if you do.
+for file in os.listdir(fd):
+    if file.endswith(".mp3") or file.endswith(".wav") or file.endswith(".ogg"): # as far as now, it only supports mp3, wav, and ogg files. If you want to add more formats, please let me know or DARE to do it yourself. I will not stop you, but I will not help you either.
+        btn = QPushButton(file)
+        buttonlayout.addWidget(btn)
+        btn.clicked.connect(lambda checked=False, f=file: on_click(f))
+stop_btn = QPushButton("Stop Audio")
+stop_btn.clicked.connect(main.stop_audio)
+setbuttonlayout.addWidget(stop_btn)
+mainlayout.addLayout(buttonlayout)
+mainlayout.addLayout(setbuttonlayout)
+tabs.addTab(page1, "General")
+# Конец General
+
+# Начало Settings
+inputdevices = sdl2_audio.get_audio_device_names(False)
+outdevices = sdl2_audio.get_audio_device_names(True)
+
+page2 = QWidget()
+audlay = QHBoxLayout(page2)
+
+left_ins = QVBoxLayout()
+right_out = QVBoxLayout()
+for outdiodevice in inputdevices:
+    rbtn = QPushButton(outdiodevice)
+    right_out.addWidget(rbtn)
+    rbtn.clicked.connect(lambda checked=False, f=outdiodevice: on_change(f))
+audlay.addLayout(right_out)
+# Конец Settings
+
+
+tabs.addTab(page2, "Settings")
+
+tabs.show()
+app.exec()
+
