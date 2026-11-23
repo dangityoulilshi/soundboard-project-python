@@ -1,9 +1,5 @@
-import os # I know it doesn't serve any purpose but DO NOT touch it. I will be using it in the future.
 from pygame import mixer, _sdl2 as devicer # Also this, DO NOT touch it. I will be using it in the future.
 import pygame._sdl2.audio as sdl2_audio
-import time
-import sys
-import configparser
 import gui
 gui
 mixer.init()    # Uses Voicemeeter input as default, you can adjust it to your own virtual audio device.

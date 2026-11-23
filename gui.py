@@ -1,12 +1,10 @@
 import os
 from pygame import mixer, _sdl2 as devicer
-import time
 import sys
 import main
 from main import audio_play
 from PySide6.QtWidgets import QApplication, QGridLayout, QLabel, QVBoxLayout, QListWidget, QPushButton, QWidget, QTabWidget, QHBoxLayout, QMainWindow
 import pygame._sdl2.audio as sdl2_audio
-import configparser
 
 fd = r"C:\Users\densh\Documents\Python\sounds"
 
