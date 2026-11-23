@@ -2,15 +2,18 @@ import os
 from pygame import mixer, _sdl2 as devicer
 import sys
 import main
-from main import audio_play
 from PySide6.QtWidgets import QApplication, QGridLayout, QLabel, QVBoxLayout, QListWidget, QPushButton, QWidget, QTabWidget, QHBoxLayout, QMainWindow, QSlider
 import pygame._sdl2.audio as sdl2_audio
 from PySide6.QtCore import Qt
+from pathlib import Path
 
-fd = r"C:\Users\densh\Documents\Python\sounds"
+BASE_DIR = Path(__file__).resolve().parent
+
+fd = BASE_DIR / "sounds"
 
 
 def on_click(filename): # Guess what. Chicken butt. It will play the audio file when you click the button. Please do not touch it, it will implode on itself if you do.
+    from main import audio_play
     file_path = os.path.join(fd, filename)
     audio_play(file_path)
 def on_change(device_name):
@@ -27,7 +30,8 @@ mainlayout = QHBoxLayout(page1)
 setbuttonlayout = QGridLayout()
 setbuttonlayout2 = QHBoxLayout()
 buttonlayout = QVBoxLayout()
-buttonlayout.addWidget(QLabel("SoundBoard"))
+label = QLabel("soundboard")
+mainlayout.addWidget(label)
 volume_label = QLabel("Volume: 50%")
 mmasbtn = QPushButton("Make Me A Sandwich") # This is a button that will play the "Make Me A Sandwich" audio file. Please do not touch it, it will implode on itself if you do.
 for file in os.listdir(fd):
