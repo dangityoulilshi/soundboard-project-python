@@ -45,8 +45,6 @@ tabs.setWindowTitle("SoundBoard")
 page1 = QWidget()
 mainlayout = QGridLayout(page1)
 buttonlayout = QVBoxLayout()
-label = QLabel("soundboard")
-mainlayout.addWidget(label)
 volume_label = QLabel("Volume: 50%")
 mmasbtn = QPushButton("Make Me A Sandwich") # This is a button that will play the "Make Me A Sandwich" audio file. Please do not touch it, it will implode on itself if you do.
 for file in os.listdir(fd):
