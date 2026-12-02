@@ -9,12 +9,15 @@ mixer.init()    # Uses Voicemeeter input as default, you can adjust it to your o
 # Audio load and play
 
 def audio_play(filename):
-    if mixer.music.get_busy():
-        mixer.music.stop()
-        mixer.music.unload()
-    mixer.music.load(filename) # Not sure, but it should load any audio file, if it doesn't, please let me know.
-    mixer.music.play() # guess what it does. 
-    print(f"Playing {filename}") # Alright so I can't guarantee that it will NOT implode on itself but if you do not touch folder paths, it should be fine.
+    try:
+        if mixer.music.get_busy():
+            mixer.music.stop()
+            mixer.music.unload()
+        mixer.music.load(filename) # Not sure, but it should load any audio file, if it doesn't, please let me know.
+        mixer.music.play() # guess what it does. 
+        print(f"Playing {filename}") # Alright so I can't guarantee that it will NOT implode on itself but if you do not touch folder paths, it should be fine.
+    except Exception as e:
+        print(f"We're FUCKED: {e}, GOD SAVE US")
 
 # Completely stoppin audio
 

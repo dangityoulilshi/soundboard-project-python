@@ -3,7 +3,23 @@ from pygame import mixer, _sdl2 as devicer
 import sys
 import main
 from main import audio_play
-from PySide6.QtWidgets import QApplication, QGridLayout, QLabel, QVBoxLayout, QListWidget, QPushButton, QWidget, QTabWidget, QHBoxLayout, QMainWindow, QSlider
+from PySide6.QtCore import QSize, Qt
+from PySide6.QtGui import QAction, QIcon, QKeySequence
+from PySide6.QtWidgets import (
+    QApplication, 
+    QGridLayout, 
+    QLabel, 
+    QVBoxLayout, 
+    QPushButton, 
+    QWidget, 
+    QTabWidget, 
+    QHBoxLayout, 
+    QSlider, 
+    QSizePolicy, 
+    QToolButton,
+    QMenu,
+    QWidgetAction
+    )
 import pygame._sdl2.audio as sdl2_audio
 from PySide6.QtCore import Qt
 
@@ -23,9 +39,7 @@ app = QApplication(sys.argv) # Basic Qt Design application, feel free to redact 
 tabs = QTabWidget()
 tabs.setWindowTitle("SoundBoard")
 page1 = QWidget()
-mainlayout = QHBoxLayout(page1)
-setbuttonlayout = QGridLayout()
-setbuttonlayout2 = QHBoxLayout()
+mainlayout = QGridLayout(page1)
 buttonlayout = QVBoxLayout()
 buttonlayout.addWidget(QLabel("SoundBoard"))
 volume_label = QLabel("Volume: 50%")
@@ -36,35 +50,62 @@ for file in os.listdir(fd):
         buttonlayout.addWidget(btn)
         btn.clicked.connect(lambda checked=False, f=file: on_click(f))
 
-stop_btn = QPushButton("Stop Audio")
+stop_btn = QPushButton()
+stop_btn.setIcon(QIcon("stop.png"))
 stop_btn.clicked.connect(main.stop_audio)
+stop_btn.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
 
-pause_btn = QPushButton("Pause Audio")
+pause_btn = QPushButton()
+pause_btn.setIcon(QIcon("pause.png"))
 pause_btn.clicked.connect(main.pause_audio)
+pause_btn.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
 
-play_btn = QPushButton("Play Audio")
+play_btn = QPushButton()
 play_btn.clicked.connect(main.resume_audio)
+play_btn.setIcon(QIcon("play-button.png"))
+play_btn.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
 
 slider = QSlider(Qt.Orientation.Vertical)
 slider.setRange(0, 100)
 slider.setValue(50)
 
+
 def on_volume_changed(value: int) -> None:
     volume_label.setText(f"Volume: {value}%")
 slider.valueChanged.connect(on_volume_changed)
 slider.valueChanged.connect(main.volume_changer)
+setbuttonlayout2 = QHBoxLayout()
+
+# Volume Button SLider
+volbutton = QToolButton()
+volbutton.setIcon(QIcon("Sound.png"))
+volbutton.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+volbutton.setArrowType(Qt.ArrowType.NoArrow)
+
+menu = QMenu()
+
+widget = QWidget()
+widget_layout = QVBoxLayout(widget)
+
+widget_layout.addWidget(slider)
+widget_action = QWidgetAction(menu)
+
+widget_action.setDefaultWidget(widget)
+
+menu.addAction(widget_action)
+volbutton.setMenu(menu)
+
+# Volue Button Slider end
+
+# Добавлятор 3 тысячи
+setbuttonlayout2.addWidget(stop_btn)
+setbuttonlayout2.addWidget(play_btn)
+setbuttonlayout2.addWidget(pause_btn)
 setbuttonlayout2.addWidget(volume_label)
-setbuttonlayout2.addWidget(slider)
+setbuttonlayout2.addWidget(volbutton)
 
-
-
-setbuttonlayout.addWidget(stop_btn)
-setbuttonlayout.addWidget(play_btn)
-setbuttonlayout.addWidget(pause_btn)
-
-mainlayout.addLayout(buttonlayout)
-mainlayout.addLayout(setbuttonlayout)
-mainlayout.addLayout(setbuttonlayout2)
+mainlayout.addLayout(setbuttonlayout2, 0, 0)
+mainlayout.addLayout(buttonlayout, 1,0)
 
 tabs.addTab(page1, "General")
 # Конец General
@@ -84,7 +125,6 @@ for outdiodevice in inputdevices:
     rbtn.clicked.connect(lambda checked=False, f=outdiodevice: on_change(f))
 audlay.addLayout(right_out)
 # Конец Settings
-
 
 tabs.addTab(page2, "Settings")
 
