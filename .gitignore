@@ -5,3 +5,7 @@ venv/
 .env
 sounds/*.mp3
 sandbox/
+.qtcreator/
+.vscode/
+build/
+.gitignore

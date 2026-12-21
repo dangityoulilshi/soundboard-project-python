@@ -1,9 +1,8 @@
 from pygame import mixer, _sdl2 as devicer # Also this, DO NOT touch it. I will be using it in the future.
 import pygame._sdl2.audio as sdl2_audio
+mixer.init()    # Uses Voicemeeter input as default, you can adjust it to your own virtual audio device.
 import gui
 gui
-mixer.init()    # Uses Voicemeeter input as default, you can adjust it to your own virtual audio device.
-
 # --- Base Functions --- #
 
 # Audio load and play
